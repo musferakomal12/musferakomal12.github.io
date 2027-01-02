@@ -26,4 +26,38 @@ function checkTask(){
   else document.getElementById('msg').textContent = 'Wrong answer, try again';
 }
 </script>
+  <style>
+#gate{overflow:hidden;background:linear-gradient(135deg,#ec4899,#a855f7,#6d28d9)!important}
+.glit{position:absolute;pointer-events:none;animation:twinkle 1.5s infinite}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+</style>
+<script>
+var gate = document.getElementById('gate');
+var q = gate.querySelector('p');
+var correct;
+function newTask(){
+  var a = Math.floor(Math.random()*20)+1;
+  var b = Math.floor(Math.random()*20)+1;
+  correct = a + b;
+  q.textContent = a + ' + ' + b + ' = ?';
+  document.getElementById('ans').value = '';
+}
+function checkTask(){
+  if(Number(document.getElementById('ans').value) === correct) gate.remove();
+  else {
+    document.getElementById('msg').textContent = 'Wrong! Try this new one';
+    newTask();
+  }
+}
+for(var i=0;i<60;i++){
+  var s = document.createElement('span');
+  s.className = 'glit';
+  s.textContent = '✦';
+  s.style.left = Math.random()*100+'%';
+  s.style.top = Math.random()*100+'%';
+  s.style.animationDelay = Math.random()*1.5+'s';
+  gate.appendChild(s);
+}
+newTask();
+</script>
   <footer>© 2026 Musfera Komal. All rights reserved.</footer></main></body></html>
