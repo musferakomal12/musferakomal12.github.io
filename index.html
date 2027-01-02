@@ -559,5 +559,20 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   };
 })();
 </script>
+    <script>
+(function(){
+  var x = document.getElementById('jgC').getContext('2d');
+  var old = x.fillRect.bind(x);
+  x.fillRect = function(a,b,w,h){
+    if((w===30 && h===30) || (w===20 && h===30)){
+      x.save();
+      x.fillStyle = '#000';
+      x.font = (w===30 ? '34px' : '28px') + ' sans-serif';
+      x.fillText(w===30 ? '🐱' : '🐭', a-3, b+29);
+      x.restore();
+    } else old(a,b,w,h);
+  };
+})();
+</script>
 </body>
 </html>
