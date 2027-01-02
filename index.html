@@ -363,6 +363,73 @@ function checkAnswer(correct) {
     }
 }
 </script>
-
+    <button id="jgOpen" style="position:fixed;right:16px;bottom:16px;z-index:9000;padding:14px 20px;border:0;border-radius:30px;background:#ec4899;color:#fff;font-size:16px">🎮 Play Game</button>
+<div id="jgBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:9001;background:#6d28d9;color:#fff;text-align:center;font-family:sans-serif">
+  <h2>✨ Jump Game ✨</h2>
+  <p>Box par tap karke jump karein</p>
+  <canvas id="jgC" width="340" height="220" style="background:#fff;border-radius:16px;max-width:95%;touch-action:none"></canvas>
+  <p><button id="jgClose" style="padding:10px 24px">Close</button></p>
+</div>
+<script>
+(function(){
+  function el(id){ return document.getElementById(id); }
+  var x = el('jgC').getContext('2d');
+  var y, v, box, score, over, on=false;
+  function reset(){ y=170; v=0; box=340; score=0; over=false; }
+  function loop(){
+    if(!on) return;
+    if(!over){
+      v+=0.6; y=Math.min(170,y+v);
+      box-=5;
+      if(box<-20){ box=340+Math.random()*120; score++; }
+      if(box<70 && box>20 && y>140) over=true;
+    }
+    x.clearRect(0,0,340,220);
+    x.fillStyle='#a855f7'; x.fillRect(0,200,340,20);
+    x.fillStyle='#ec4899'; x.fillRect(40,y,30,30);
+    x.fillStyle='#6d28d9'; x.fillRect(box,170,20,30);
+    x.font='18px sans-serif';
+    x.fillText('Score: '+score,10,25);
+    if(over) x.fillText('Game Over! Tap to restart',60,100);
+    requestAnimationFrame(loop);
+  }
+  el('jgOpen').onclick=function(){ el('jgBox').style.display='block'; reset(); if(!on){ on=true; loop(); } };
+  el('jgClose').onclick=function(){ el('jgBox').style.display='none'; on=false; };
+  el('jgC').onpointerdown=function(){ if(over) reset(); else if(y>=170) v=-12; };
+})();
+</script>
+<style>
+.mkWel{font-weight:900!important;border:2px solid #f9a8d4;border-radius:18px;padding:10px 16px;box-shadow:0 0 18px #ec4899}
+.mkName{font-weight:900!important}
+.mkFly{position:fixed;pointer-events:none;z-index:10000;font-size:28px;animation:mkFly 3s ease-in-out infinite}
+@keyframes mkFly{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 4px #fff)}50%{transform:translateY(-30px) rotate(12deg);filter:drop-shadow(0 0 16px #f9a8d4)}}
+</style>
+<script>
+(function(){
+  var wel, flies=[];
+  var walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var n;
+  while(n=walk.nextNode()){
+    var p=n.parentElement;
+    if(/^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+    if(/welcome/i.test(n.textContent)){ p.classList.add('mkWel'); wel=wel||p; }
+    if(/musfera|komal/i.test(n.textContent)) p.classList.add('mkName');
+  }
+  for(var i=0;i<8;i++){
+    var b=document.createElement('span');
+    b.className='mkFly';
+    b.textContent='🦋';
+    b.style.left=(5+Math.random()*85)+'%';
+    b.style.top=(5+Math.random()*85)+'%';
+    b.style.animationDelay=Math.random()*3+'s';
+    document.body.appendChild(b);
+    flies.push(b);
+  }
+  if(wel && wel.checkVisibility) setInterval(function(){
+    var show=wel.checkVisibility({opacityProperty:true,visibilityProperty:true});
+    flies.forEach(function(f){ f.style.display=show?'':'none'; });
+  },300);
+})();
+</script>
 </body>
 </html>
