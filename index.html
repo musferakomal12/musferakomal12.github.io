@@ -506,5 +506,34 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   });
 })();
 </script>
+    <style>
+#jgOpen,#jgClose,#jgBox h2{display:none!important}
+#jgBox{display:block!important;position:static!important;width:100%!important;height:auto!important;background:transparent!important}
+#jgC{width:100%;max-width:100%!important;height:auto}
+</style>
+<script>
+(function(){
+  var h = Array.from(document.querySelectorAll('h1,h2,h3')).filter(function(e){
+    return /contact\s+me/i.test(e.textContent);
+  })[0];
+  if(!h) return;
+  var contact = h.closest('section') || h.parentElement;
+  var card = document.createElement(contact.tagName);
+  card.className = contact.className;
+  var title = document.createElement(h.tagName);
+  title.className = h.className;
+  title.innerHTML = 'My <span style="color:#a855f7">Game</span>';
+  card.appendChild(title);
+  card.appendChild(document.getElementById('jgBox'));
+  contact.parentNode.insertBefore(card, contact);
+  var seen = new IntersectionObserver(function(list){
+    if(list[0].isIntersecting){
+      document.getElementById('jgOpen').click();
+      seen.disconnect();
+    }
+  }, {threshold:0.5});
+  seen.observe(document.getElementById('jgC'));
+})();
+</script>
 </body>
 </html>
