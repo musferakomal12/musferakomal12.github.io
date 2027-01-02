@@ -445,5 +445,20 @@ function checkAnswer(correct) {
   setInterval(check, 300);
 })();
 </script>
+    <style>
+.mkRib{display:block!important;width:fit-content;margin:16px auto!important;padding:12px 34px!important;text-align:center;border:0!important;border-radius:0!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#db2777,#a855f7,#db2777)!important;clip-path:polygon(0 0,100% 0,90% 50%,100% 100%,0 100%,10% 50%)}
+.mkName2{text-align:center;font-weight:900!important;font-size:28px!important;border:0!important;box-shadow:none!important}
+.mkFly svg{width:42px;height:36px;animation:mkFlap .5s ease-in-out infinite alternate}
+@keyframes mkFlap{to{transform:scaleX(.45)}}
+</style>
+<script>
+document.querySelectorAll('.mkWel').forEach(function(e){
+  if(/welcome\s+to/i.test(e.textContent)){ e.textContent='Musfera Komal'; e.classList.add('mkName2'); }
+  else { e.textContent='Welcome!'; e.classList.add('mkRib'); }
+});
+document.querySelectorAll('.mkFly').forEach(function(f){
+  f.innerHTML='<svg viewBox="0 0 60 50"><path fill="#f472b6" stroke="#fff" d="M30 25C20 0 0 0 4 18c2 9 16 10 26 7zM30 25C40 0 60 0 56 18c-2 9-16 10-26 7z"/><path fill="#c084fc" stroke="#fff" d="M30 25C12 24 8 44 20 46c7 1 10-12 10-21zM30 25c18-1 22 19 10 21-7 1-10-12-10-21z"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" d="M30 15v24"/></svg>';
+});
+</script>
 </body>
 </html>
