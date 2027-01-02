@@ -13,4 +13,17 @@
 <section class="section" id="about"><p class="kicker">A little introduction</p><h2>About Me</h2><p class="about">I am a BS Artificial Intelligence student with an interest in technology and continuous learning. I am currently building my skills in Python, HTML, and modern technologies. My goal is to grow my knowledge and become a successful AI expert.</p></section>
 <section class="section" id="skills"><p class="kicker">What I am learning</p><h2>My Skills</h2><div class="skills"><span class="skill">Python</span><span class="skill">HTML</span><span class="skill">MS Word</span><span class="skill">MS PowerPoint</span></div></section>
 <div class="two-col"><section class="section" id="interests"><p class="kicker">Beyond the classroom</p><h2>My Interests</h2><p class="info">Reading books · Exploring technology · Learning new things</p></section><section class="section" id="contact"><p class="kicker">Let's connect</p><h2>Contact</h2><p class="info">I would be happy to connect and learn with others.</p><div class="actions"><a class="btn primary" href="mailto:musferakomal12@gmail.com">Email me</a><a class="btn secondary" href="https://wa.me/923054083944" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></section></div>
-<footer>© 2026 Musfera Komal. All rights reserved.</footer></main></body></html>
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#172033;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:sans-serif">
+  <h2>Complete this task first</h2>
+  <p>7 + 5 = ?</p>
+  <input id="ans" type="number" style="padding:10px;font-size:18px">
+  <button onclick="checkTask()" style="padding:10px 24px">Open Website</button>
+  <p id="msg"></p>
+</div>
+<script>
+function checkTask(){
+  if(document.getElementById('ans').value === '12') document.getElementById('gate').remove();
+  else document.getElementById('msg').textContent = 'Wrong answer, try again';
+}
+</script>
+  <footer>© 2026 Musfera Komal. All rights reserved.</footer></main></body></html>
