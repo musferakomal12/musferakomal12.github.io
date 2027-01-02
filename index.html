@@ -535,5 +535,29 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   seen.observe(document.getElementById('jgC'));
 })();
 </script>
+    <script>
+(function(){
+  var x = document.getElementById('jgC').getContext('2d');
+  var rect = x.fillRect.bind(x);
+  function oval(cx,cy,color){
+    x.fillStyle=color;
+    x.beginPath();
+    x.ellipse(cx,cy,18,8,0,0,Math.PI*2);
+    x.fill();
+  }
+  x.fillRect = function(a,b,w,h){
+    if(w===30 && h===30){
+      x.save(); x.font='34px sans-serif'; x.fillStyle='#000';
+      x.fillText('🐰',a-3,b+29); x.restore();
+    } else if(w===20 && h===30){
+      x.save();
+      oval(a+10,b+22,'#b45309');
+      oval(a+10,b+16,'#7f1d1d');
+      oval(a+10,b+10,'#d97706');
+      x.restore();
+    } else rect(a,b,w,h);
+  };
+})();
+</script>
 </body>
 </html>
