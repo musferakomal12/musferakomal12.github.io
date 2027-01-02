@@ -574,5 +574,91 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   };
 })();
 </script>
+    <style>
+.pqPlanet{width:110px;height:110px;border-radius:50%;margin:20px auto;position:relative;box-shadow:0 0 30px #a855f7;animation:pqFloat 3s ease-in-out infinite}
+.pqRing::after{content:"";position:absolute;left:-30px;right:-30px;top:38px;height:32px;border-radius:50%;border:5px solid #ffd27a;border-top-color:transparent;transform:rotate(-14deg)}
+@keyframes pqFloat{50%{transform:translateY(-10px)}}
+.card .option:disabled{cursor:default}
+.card .pqRight{background:#147a55}
+.card .pqWrong{background:#8c2346}
+</style>
+<script>
+(function(){
+  var shade='radial-gradient(circle at 30% 30%,#fff3 0,transparent 35%,#000c 78%),';
+  var P=[
+    ['Mercury','radial-gradient(circle at 60% 35%,#6b6660 0 7%,transparent 8%),radial-gradient(circle at 35% 65%,#716b64 0 11%,transparent 12%),#a8a29a'],
+    ['Venus','repeating-linear-gradient(160deg,#e8c47a 0 14px,#d9a85a 24px,#f0d59a 38px)'],
+    ['Earth','radial-gradient(ellipse at 35% 38%,#3f8f4a 0 20%,transparent 22%),radial-gradient(ellipse at 68% 68%,#6f8f3f 0 16%,transparent 18%),radial-gradient(ellipse at 55% 8%,#fff 0 18%,transparent 20%),#1f66b8'],
+    ['Mars','radial-gradient(ellipse at 55% 60%,#7d2e18 0 18%,transparent 30%),radial-gradient(ellipse at 50% 4%,#fff 0 9%,transparent 11%),#c1562c'],
+    ['Jupiter','radial-gradient(ellipse at 68% 66%,#b4432a 0 9%,transparent 11%),repeating-linear-gradient(#e9d5b5 0 10px,#b9855a 16px,#f2e6cf 24px,#a86f4c 30px)'],
+    ['Saturn','repeating-linear-gradient(#ecd9a6 0 12px,#c9a86a 20px,#f3e5bd 28px)'],
+    ['Uranus','linear-gradient(#b8f1f0,#6fcbd6)'],
+    ['Neptune','radial-gradient(ellipse at 40% 55%,#1d3a8f 0 10%,transparent 13%),linear-gradient(#5b8cff,#2444b8)']
+  ];
+  // [question, options, correct option: 0, 1 or 2]
+  var Q=[
+    ['What does a computer do when it is cold?',['Drinks coffee ☕','Closes its Windows 😂','Wears a jacket 🧥'],1],
+    ['Why did the computer go to the doctor?',['It had a virus 🤒','It ate too many cookies 🍪','Its mouse ran away 🐭'],0],
+    ['What is binary 1010 in decimal?',['8','10','12'],1],
+    ['Which data structure is “last in, first out”?',['Queue','Stack','Array'],1],
+    ['A programmer’s favourite hangout?',['Foo Bar 🍹','The park 🌳','RAM market 🐏'],0],
+    ['Time complexity of binary search?',['O(n)','O(n²)','O(log n)'],2],
+    ['Which loses its data when power goes off?',['SSD','ROM','RAM'],2],
+    ['Who is often called the first programmer?',['Ada Lovelace','Bill Gates','Alan Turing'],0]
+  ];
+  var card=document.querySelector('#intro .card');
+  var keep=[card.querySelector('.mkRib'),card.querySelector('.mkName2')].filter(Boolean);
+  card.innerHTML='';
+  keep.forEach(function(e){ card.appendChild(e); });
+  var box=document.createElement('div');
+  card.appendChild(box);
+  var i=0, score=0;
+  function button(text,action){
+    var b=document.createElement('button');
+    b.className='option';
+    b.textContent=text;
+    b.onclick=action;
+    box.appendChild(b);
+    return b;
+  }
+  function line(text){
+    var p=document.createElement('p');
+    p.textContent=text;
+    box.appendChild(p);
+    return p;
+  }
+  function show(){
+    box.innerHTML='';
+    if(i===Q.length){
+      line('Journey complete! 🏆 Score: '+score+' / '+Q.length);
+      button('Open my portfolio 💜',function(){
+        document.getElementById('intro').style.display='none';
+        document.getElementById('portfolio').style.display='block';
+        window.scrollTo(0,0);
+      });
+      button('Play again',function(){ i=0; score=0; show(); });
+      return;
+    }
+    var planet=document.createElement('div');
+    planet.className='pqPlanet'+(P[i][0]==='Saturn'?' pqRing':'');
+    planet.style.background=shade+P[i][1];
+    box.appendChild(planet);
+    line(P[i][0]+': question '+(i+1)+' of '+Q.length);
+    line(Q[i][0]);
+    var right=Q[i][2];
+    var all=Q[i][1].map(function(t,n){
+      return button(t,function(){
+        all.forEach(function(b){ b.disabled=true; });
+        all[right].classList.add('pqRight');
+        if(n===right) score++;
+        else all[n].classList.add('pqWrong');
+        button(i===Q.length-1?'See result':'Next planet 🪐',function(){ i++; show(); });
+      });
+    });
+  }
+  show();
+})();
+</script>
+
 </body>
 </html>
