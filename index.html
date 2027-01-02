@@ -491,5 +491,20 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   }, true);
 })();
 </script>
+    <style>
+.mkRib{background:none!important;clip-path:none!important;box-shadow:none!important;padding:0!important;width:100%!important}
+.mkName2{font-weight:900!important;-webkit-text-stroke:1px currentColor}
+</style>
+<script>
+(function(){
+  var w = document.querySelector('.mkRib');
+  if(w) w.innerHTML = '<svg viewBox="0 0 320 110" style="width:100%;max-width:340px"><path fill="#9d174d" d="M5 55L70 45V90L5 100L25 77ZM315 55L250 45V90L315 100L295 77Z"/><path fill="#ec4899" stroke="#fbcfe8" stroke-width="2" d="M35 45Q160 0 285 45V85Q160 40 35 85Z"/><path id="mkArc" fill="none" d="M35 76Q160 31 285 76"/><text fill="#fff" stroke="#fff" font-size="30" font-weight="900" text-anchor="middle" style="-webkit-text-fill-color:#fff"><textPath href="#mkArc" startOffset="50%">Welcome!</textPath></text></svg>';
+  Array.from(document.querySelectorAll('h1,h2,h3,h4,p,div')).filter(function(e){
+    return /funny challenge/i.test(e.textContent);
+  }).slice(-1).forEach(function(t){
+    t.style.cssText += ';font-size:0!important;margin:0!important;padding:0!important';
+  });
+})();
+</script>
 </body>
 </html>
