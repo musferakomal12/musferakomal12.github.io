@@ -659,6 +659,160 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   show();
 })();
 </script>
+    <style>
+.pq2{display:block;margin:12px auto;width:100%;max-width:280px;height:auto}
+.card .option:disabled{cursor:default}
+.card .pqRight{background:#147a55}
+.card .pqWrong{background:#8c2346}
+</style>
+<script>
+(function(){
+  var Q=[
+    ['What does a computer do when it is cold?',['Drinks coffee ☕','Closes its Windows 😂','Wears a jacket 🧥'],1],
+    ['Why did the computer go to the doctor?',['It had a virus 🤒','It ate too many cookies 🍪','Its mouse ran away 🐭'],0],
+    ['What is binary 1010 in decimal?',['8','10','12'],1],
+    ['Which data structure is “last in, first out”?',['Queue','Stack','Array'],1],
+    ['A programmer’s favourite hangout?',['Foo Bar 🍹','The park 🌳','RAM market 🐏'],0],
+    ['Time complexity of binary search?',['O(n)','O(n²)','O(log n)'],2],
+    ['Which loses its data when power goes off?',['SSD','ROM','RAM'],2],
+    ['Who is often called the first programmer?',['Ada Lovelace','Bill Gates','Alan Turing'],0]
+  ];
+  function hash(x,y,z){ var n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453; return n-Math.floor(n); }
+  function mix(a,b,t){ return a+(b-a)*t; }
+  function noise(x,y,z){
+    var X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=x-X,v=y-Y,w=z-Z;
+    u=u*u*(3-2*u); v=v*v*(3-2*v); w=w*w*(3-2*w);
+    function h(a,b,c){ return hash(X+a,Y+b,Z+c); }
+    return mix(mix(mix(h(0,0,0),h(1,0,0),u),mix(h(0,1,0),h(1,1,0),u),v),
+               mix(mix(h(0,0,1),h(1,0,1),u),mix(h(0,1,1),h(1,1,1),u),v),w);
+  }
+  function fbm(x,y,z){ var s=0,a=.5,f=2; for(var k=0;k<5;k++){ s+=a*noise(x*f,y*f,z*f); a/=2; f*=2; } return s; }
+  function blend(c,t){
+    t=Math.max(0,Math.min(.999,t))*(c.length-1);
+    var i=Math.floor(t);
+    return c[i].map(function(v,k){ return mix(v,c[i+1][k],t-i); });
+  }
+  function bands(c,freq,wave){
+    return function(x,y,z){ return blend(c,.5+.5*Math.sin(y*freq+fbm(x*2,y*4,z*2)*wave)); };
+  }
+  var looks=[
+    function(x,y,z){ return blend([[60,55,50],[150,140,130],[200,192,180]],fbm(x*3,y*3,z*3)*1.4-.2); },
+    bands([[180,125,60],[232,196,122],[248,226,170]],7,9),
+    function(x,y,z){
+      var land=fbm(x+5,y,z), c=fbm(x*3,y*5,z*3+9);
+      var col=land>.52?blend([[50,120,55],[110,130,60],[170,145,95]],(land-.52)*5):blend([[8,35,100],[30,100,180]],land*2);
+      if(Math.abs(y)>.86) col=[240,246,255];
+      var cloud=Math.max(0,c-.52)*3;
+      return col.map(function(v){ return mix(v,255,Math.min(1,cloud)); });
+    },
+    function(x,y,z){ return Math.abs(y)>.9?[240,235,230]:blend([[100,35,20],[193,86,44],[228,140,90]],fbm(x*2,y*2,z*2)*1.8-.4); },
+    function(x,y,z){
+      var d=(x-.5)*(x-.5)*8+(y+.35)*(y+.35)*30;
+      return z>0&&d<.5?[180,65,40]:bands([[150,100,70],[200,160,120],[245,232,205]],16,5)(x,y,z);
+    },
+    bands([[190,155,95],[225,200,145],[246,232,195]],14,2),
+    bands([[125,200,210],[165,230,232]],5,2),
+    bands([[30,55,160],[55,100,220],[110,160,255]],6,4)
+  ];
+  var TW=256,TH=128,S=160,R=S/2,textures={};
+  function texture(n){
+    if(textures[n]) return textures[n];
+    var t=[];
+    for(var j=0;j<TH;j++) for(var i=0;i<TW;i++){
+      var la=(j/TH-.5)*Math.PI, lo=i/TW*Math.PI*2;
+      t.push(looks[n](Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)));
+    }
+    return textures[n]=t;
+  }
+  var ball=document.createElement('canvas'); ball.width=ball.height=S;
+  var bx=ball.getContext('2d'), img=bx.createImageData(S,S), pts=[];
+  for(var py=0;py<S;py++) for(var px=0;px<S;px++){
+    var x=(px+.5-R)/R, y=(py+.5-R)/R, d=x*x+y*y;
+    if(d>1) continue;
+    var z=Math.sqrt(1-d);
+    pts.push([(py*S+px)*4, Math.floor((Math.asin(y)/Math.PI+.5)*(TH-1)), Math.atan2(x,z)/(Math.PI*2)*TW,
+      Math.max(.08,-.5*x-.45*y+.74*z), Math.min(1,(1-d)*25)*255]);
+  }
+  var cv,cx,tex,current=0,rot=0;
+  function ring(from){
+    var widths=[[108,9,'#c9b384cc'],[96,7,'#eadcb4dd'],[87,4,'#a8916acc']];
+    widths.forEach(function(r){
+      cx.strokeStyle=r[2]; cx.lineWidth=r[1]; cx.beginPath();
+      cx.ellipse(140,100,r[0],r[0]*.28,-.25,from,from+Math.PI); cx.stroke();
+    });
+  }
+  function draw(){
+    var data=img.data;
+    pts.forEach(function(p){
+      var u=((Math.floor(p[2]+rot)%TW)+TW)%TW, c=tex[p[1]*TW+u], k=p[0];
+      data[k]=c[0]*p[3]*1.15; data[k+1]=c[1]*p[3]*1.15; data[k+2]=c[2]*p[3]*1.15; data[k+3]=p[4];
+    });
+    bx.putImageData(img,0,0);
+    cx.clearRect(0,0,280,200);
+    if(current===5) ring(Math.PI);
+    cx.drawImage(ball,140-R*.95,100-R*.95,S*.95,S*.95);
+    if(current===5) ring(0);
+  }
+  setInterval(function(){
+    if(cv && cv.offsetParent){ rot+=.8; draw(); }
+  },50);
+
+  var card=document.querySelector('#intro .card');
+  var keep=[card.querySelector('.mkRib'),card.querySelector('.mkName2')].filter(Boolean);
+  card.innerHTML='';
+  keep.forEach(function(e){ card.appendChild(e); });
+  var box=document.createElement('div');
+  card.appendChild(box);
+  var i=0;
+  function add(tag,text,cls){
+    var e=document.createElement(tag);
+    e.textContent=text;
+    if(cls) e.className=cls;
+    box.appendChild(e);
+    return e;
+  }
+  function open(){
+    document.getElementById('intro').style.display='none';
+    document.getElementById('portfolio').style.display='block';
+    document.body.style.overflow='auto';
+    window.scrollTo(0,0);
+  }
+  function show(){
+    box.innerHTML='';
+    current=i%8; tex=texture(current);
+    cv=add('canvas','','pq2'); cv.width=280; cv.height=200; cx=cv.getContext('2d');
+    draw();
+    add('p',Q[i][0]);
+    var right=Q[i][2];
+    var all=Q[i][1].map(function(t,n){
+      var b=add('button',t,'option');
+      b.onclick=function(){
+        all.forEach(function(o){ o.disabled=true; });
+        if(n===right){
+          b.classList.add('pqRight');
+          add('p','Correct! Welcome to my portfolio 💜');
+          setTimeout(open,1200);
+        } else {
+          b.classList.add('pqWrong');
+          add('p','Oops! Try the next one 😂');
+          add('button','Next question 🪐','option').onclick=function(){ i=(i+1)%Q.length; show(); };
+        }
+      };
+      return b;
+    });
+  }
+  show();
+})();
+</script>
+<style>
+html,body{overflow-x:hidden!important;overscroll-behavior:none}
+#intro{position:fixed!important;top:0;left:0;right:0;bottom:0;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;align-items:flex-start!important;padding:10px!important;touch-action:pan-y}
+#intro .card{margin:auto;padding:14px!important}
+#intro .mkRib svg{max-width:250px!important}
+#intro .pq2{max-width:200px}
+#intro .card p{margin:8px 0!important}
+#intro .card .option{padding:10px;margin:5px 0}
+</style>
 
 </body>
 </html>
