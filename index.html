@@ -431,5 +431,19 @@ function checkAnswer(correct) {
   },300);
 })();
 </script>
+    <script>
+(function(){
+  var btn = document.getElementById('jgOpen');
+  var title = Array.from(document.querySelectorAll('h1,h2,h3,h4,p,div')).filter(function(e){
+    return /funny challenge/i.test(e.textContent);
+  }).pop();
+  function check(){
+    var challenge = title && title.isConnected && /funny challenge/i.test(title.textContent) && title.checkVisibility({opacityProperty:true,visibilityProperty:true});
+    btn.style.display = challenge ? 'none' : 'block';
+  }
+  check();
+  setInterval(check, 300);
+})();
+</script>
 </body>
 </html>
