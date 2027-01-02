@@ -460,5 +460,36 @@ document.querySelectorAll('.mkFly').forEach(function(f){
   f.innerHTML='<svg viewBox="0 0 60 50"><path fill="#f472b6" stroke="#fff" d="M30 25C20 0 0 0 4 18c2 9 16 10 26 7zM30 25C40 0 60 0 56 18c-2 9-16 10-26 7z"/><path fill="#c084fc" stroke="#fff" d="M30 25C12 24 8 44 20 46c7 1 10-12 10-21zM30 25c18-1 22 19 10 21-7 1-10-12-10-21z"/><path stroke="#fff" stroke-width="3" stroke-linecap="round" d="M30 15v24"/></svg>';
 });
 </script>
+    <script>
+(function(){
+  var opts = ['A','B','C'].map(function(l){
+    return Array.from(document.body.querySelectorAll('*')).filter(function(e){
+      return !/^(SCRIPT|STYLE)$/.test(e.tagName) && e.textContent.trim().indexOf(l+'.')===0;
+    }).pop();
+  });
+  var q = Array.from(document.body.querySelectorAll('*')).filter(function(e){
+    return !/^(SCRIPT|STYLE)$/.test(e.tagName) && /computer do when/i.test(e.textContent);
+  }).pop();
+  if(!q || opts.indexOf(undefined)>-1) return;
+  var list = [
+    ['Why was the computer tired?', ['It had a hard drive 🚗','It ran a marathon 🏃','It ate too much 🍔'], 0],
+    ['What is a computer\'s favourite snack?', ['Pizza 🍕','Samosa 🥟','Microchips 🍟'], 2],
+    ['Why did the computer go to the doctor?', ['It broke its leg 🦵','It had a virus 🤒','It lost its glasses 👓'], 1],
+    ['What does a computer do when it is cold?', ['Drinks coffee ☕','Closes its Windows 😂','Wears a jacket 🧥'], 1]
+  ];
+  var correct = 1, n = 0, pass = false;
+  window.addEventListener('click', function(ev){
+    var i = opts.findIndex(function(b){ return b.contains(ev.target); });
+    if(i<0 || pass) return;
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+    if(i===correct){ pass=true; opts[1].click(); pass=false; return; }
+    var item = list[n++ % list.length];
+    q.textContent = 'Oops! ' + item[0];
+    item[1].forEach(function(t,k){ opts[k].textContent = 'ABC'[k] + '. ' + t; });
+    correct = item[2];
+  }, true);
+})();
+</script>
 </body>
 </html>
